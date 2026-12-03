@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "102",
+    "name": "102㎡ 户型",
+    "area": 102,
+    "variant": "嘉悦",
+    "shape": "3室2厅2卫2阳台",
+    "width": 11200,
+    "depth": 10350,
+    "sourceArea": 102.6,
+    "file": "/plans/102.json",
+    "preview": "/docs/previews/102.svg",
+    "source": "/docs/sources/102.jpg"
+  },
+  {
+    "slug": "105",
+    "name": "105㎡ 户型",
+    "area": 105,
+    "variant": "嘉和",
+    "shape": "3室2厅2卫",
+    "width": 11200,
+    "depth": 11100,
+    "sourceArea": 103.4,
+    "file": "/plans/105.json",
+    "preview": "/docs/previews/105.svg",
+    "source": "/docs/sources/105.jpg"
+  },
+  {
+    "slug": "121",
+    "name": "121㎡ 户型",
+    "area": 121,
+    "variant": "嘉境",
+    "shape": "4室2厅2卫2阳台",
+    "width": 12600,
+    "depth": 12900,
+    "sourceArea": 127.1,
+    "file": "/plans/121.json",
+    "preview": "/docs/previews/121.svg",
+    "source": "/docs/sources/121.jpg"
+  },
+  {
+    "slug": "122",
+    "name": "122㎡ 户型",
+    "area": 122,
+    "variant": "",
+    "shape": "4室2厅2卫",
+    "width": 12600,
+    "depth": 12600,
+    "sourceArea": 126.8,
+    "file": "/plans/122.json",
+    "preview": "/docs/previews/122.svg",
+    "source": "/docs/sources/122.jpg"
+  },
+  {
+    "slug": "126",
+    "name": "126㎡ 户型",
+    "area": 126,
+    "variant": "",
+    "shape": "4室2厅2卫",
+    "width": 12600,
+    "depth": 12950,
+    "sourceArea": 128,
+    "file": "/plans/126.json",
+    "preview": "/docs/previews/126.svg",
+    "source": "/docs/sources/126.jpg"
+  },
+  {
+    "slug": "126-jia-di",
+    "name": "126㎡ 户型 · 嘉邸",
+    "area": 126,
+    "variant": "嘉邸",
+    "shape": "4室2厅2卫",
+    "width": 12700,
+    "depth": 13650,
+    "sourceArea": 136.3,
+    "file": "/plans/126-jia-di.json",
+    "preview": "/docs/previews/126-jia-di.svg",
+    "source": "/docs/sources/126-jia-di.jpg"
+  },
+  {
+    "slug": "138",
+    "name": "138㎡ 户型",
+    "area": 138,
+    "variant": "嘉曜",
+    "shape": "4室2厅2卫2阳台",
+    "width": 13000,
+    "depth": 13400,
+    "sourceArea": 136.5,
+    "file": "/plans/138.json",
+    "preview": "/docs/previews/138.svg",
+    "source": "/docs/sources/138.jpg"
+  }
+]
