@@ -66,6 +66,8 @@ Three.js 继续通过 jsDelivr CDN 加载，3D 需要能够访问 CDN；2D 不�
 
 Linux 服务器可以使用 Nginx 托管静态文件，详见 [部署与存储说明](docs/deployment.md)，示例配置在 `deploy/nginx.conf`。当前路径使用站点根目录。
 
+Linux 使用 Python 静态服务时，更新代码后在项目目录运行 `sh restart.sh` 即可后台重启（默认监听 `0.0.0.0:8000`）；也支持 `start`、`stop`、`status`，自定义端口可用 `FLOORPLAN_PORT=8080 sh restart.sh`。首次使用需停止原来手动启动的服务。Nginx 直接托管静态文件时，修改代码无需重启。
+
 ## 维护与校验
 
 ```bash

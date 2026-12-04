@@ -12,6 +12,38 @@ python3 scripts/serve.py
 
 脚本使用 Python 标准库，响应包含 `Cache-Control: no-cache, max-age=0, must-revalidate`，让首页、编辑器、脚本和配置在再次访问时验证更新。普通 `python3 -m http.server` 未提供这些缓存控制头，浏览器可能在点击“选户型”时复用旧的单户型首页。切换启动方式前先停止原服务；已经打开的旧页面需重新加载一次以接收新的缓存策略，无需清除浏览器中的布置。
 
+## Linux 一键重启（Python 服务）
+
+如果服务器运行的是本项目的 Python 静态服务，将完整项目放在服务器上，在项目目录执行：
+
+```bash
+# 修改代码、上传新文件或 git pull 后执行；首次执行也会启动服务
+sh restart.sh
+
+# 其他操作
+sh restart.sh start
+sh restart.sh status
+sh restart.sh stop
+```
+
+脚本自动定位所在的项目目录，无需修改绝对路径。默认后台运行 `scripts/serve.py`，监听 `0.0.0.0:8000`，退出 SSH 后仍继续运行。只依赖系统的 Python 3 和常用 shell 工具；不用安装 Node.js 或 npm 依赖。停止时先确认 PID 对应本项目，启动时检查端口和首页 HTTP 响应，失败会打印日志并返回非零退出码。
+
+首次切换到脚本时，如果旧的手动服务、systemd 或其他进程管理器仍占用相同端口，请先用原启动方式停止它，之后统一使用此脚本管理。不要同时让两个启动方式管理同一服务。
+
+可用环境变量调整配置，每次执行时保持相同设置：
+
+```bash
+# 对外直接提供 8080 端口
+FLOORPLAN_PORT=8080 sh restart.sh
+
+# 已有 Nginx 反向代理到本机 8000 时，仅监听本机
+FLOORPLAN_BIND=127.0.0.1 sh restart.sh
+```
+
+`FLOORPLAN_PYTHON` 可指定 Python 3 路径；`FLOORPLAN_RUN_DIR` 可指定 PID 与日志目录。默认运行目录在系统临时目录中，按项目路径和当前用户区分，完整日志路径会在启动和 `status` 时打印。需要长期保留日志时，可将 `FLOORPLAN_RUN_DIR` 设到站点目录以外的固定位置，并在后续命令中使用同一路径。脚本用于手动重启，不设置开机自启。
+
+如果 Nginx **直接托管静态文件**，更新 HTML、JS、CSS、JSON 后即可生效，无需运行 Python 重启脚本。只有修改 Nginx 配置后才需要验证并重新加载，例如 `sudo nginx -t && sudo systemctl reload nginx`。
+
 ## 静态文件部署
 
 运行时只需要以下内容，保留目录结构：
